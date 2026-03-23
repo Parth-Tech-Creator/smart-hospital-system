@@ -1,127 +1,210 @@
 # 🏥 Smart Hospital System
 
-Full-stack hospital management system with ML-powered wait time prediction.
+A modern full-stack hospital management web application designed to help patients book appointments, doctors manage their queue, and receptionists control the entire hospital — all powered by a real-time ML wait time prediction engine and live chat system.
 
-## Tech Stack
+---
 
-| Layer      | Technology                          |
-|------------|-------------------------------------|
-| Frontend   | React.js, Axios, React Router       |
-| Backend    | Node.js, Express.js                 |
-| Database   | MongoDB Atlas (Cloud)               |
-| ML Model   | Python, scikit-learn, pandas, numpy |
-| Bridge     | Node child_process → Python         |
+## 🚀 Features
 
-## Architecture
+- 📅 Online appointment booking with instant queue number assignment
+- 🤖 ML-powered wait time prediction (Linear Regression, 88% accuracy)
+- 💬 Real-time chat between patient ↔ doctor and patient ↔ receptionist
+- 🔐 Role-based login system — Patient, Doctor, Receptionist portals
+- 📊 Live queue monitor with auto-refresh every 30 seconds
+- 🏠 Separate home pages for each role after login
+- ☁️ Cloud database storage with MongoDB Atlas
+- ⚡ Real-time WebSocket communication using Socket.io
 
-```
-React (port 3000)
-  │ Axios HTTP
-  ▼
-Express API (port 5000)
-  │ Mongoose
-  ├──▶ MongoDB Atlas (Cloud)
-  │
-  │ child_process.spawn
-  └──▶ Python ML Model (predict.py)
-         └── model.pkl (Linear Regression)
-```
+---
 
-## Project Structure
+## 🛠️ Tech Stack
+
+- **Frontend:** React.js, Axios, React Router, Socket.io-client
+- **Backend:** Node.js, Express.js, Socket.io
+- **Database:** MongoDB Atlas, Mongoose
+- **Machine Learning:** Python, scikit-learn, pandas, numpy, pickle
+- **Auth:** JWT (JSON Web Tokens), bcryptjs
+- **Tools:** Git, VS Code, Postman
+
+---
+
+## 📁 Project Structure
 
 ```
 smart-hospital/
+│
 ├── backend/
-│   ├── server.js
-│   ├── .env
-│   ├── models/
-│   │   ├── Appointment.js
-│   │   └── Doctor.js
-│   ├── routes/
-│   │   ├── appointmentRoutes.js
-│   │   └── doctorRoutes.js
 │   ├── controllers/
 │   │   ├── appointmentController.js
+│   │   ├── authController.js
+│   │   ├── chatController.js
 │   │   └── doctorController.js
+│   ├── middleware/
+│   │   └── authMiddleware.js
+│   ├── ml-model/
+│   │   ├── train.py
+│   │   ├── predict.py
+│   │   ├── requirements.txt
+│   │   ├── model.pkl
+│   │   └── scaler.pkl
+│   ├── models/
+│   │   ├── Appointment.js
+│   │   ├── Doctor.js
+│   │   ├── Message.js
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── appointmentRoutes.js
+│   │   ├── authRoutes.js
+│   │   ├── chatRoutes.js
+│   │   └── doctorRoutes.js
 │   ├── utils/
 │   │   ├── queueManager.js
 │   │   └── mlPredictor.js
-│   └── ml-model/
-│       ├── train.py
-│       ├── predict.py
-│       ├── requirements.txt
-│       ├── model.pkl        ← generated after training
-│       └── scaler.pkl       ← generated after training
-└── frontend/
-    ├── public/index.html
-    └── src/
-        ├── App.js
-        ├── index.js
-        ├── index.css
-        ├── utils/api.js
-        ├── components/Navbar.js
-        └── pages/
-            ├── Dashboard.js
-            ├── BookAppointment.js
-            ├── QueueStatus.js
-            └── Appointments.js
+│   ├── server.js
+│   ├── package.json
+│   └── .env
+│
+├── frontend/
+│   ├── public/
+│   │   └── index.html
+│   └── src/
+│       ├── components/
+│       │   ├── ChatButton.js
+│       │   ├── ChatPanel.js
+│       │   └── Navbar.js
+│       ├── context/
+│       │   ├── AuthContext.js
+│       │   └── SocketContext.js
+│       ├── pages/
+│       │   ├── LandingPage.js
+│       │   ├── auth/
+│       │   │   ├── RoleSelect.js
+│       │   │   └── LoginPage.js
+│       │   ├── patient/
+│       │   │   ├── PatientHome.js
+│       │   │   └── PatientDashboard.js
+│       │   ├── doctor/
+│       │   │   ├── DoctorHome.js
+│       │   │   └── DoctorDashboard.js
+│       │   └── receptionist/
+│       │       ├── ReceptionistHome.js
+│       │       └── ReceptionistDashboard.js
+│       ├── utils/
+│       │   └── api.js
+│       ├── App.js
+│       ├── index.js
+│       └── index.css
+│
+├── package.json
+├── README.md
+└── start.sh
 ```
 
-## Quick Start
+---
 
-### Step 1 — Train ML Model (Python required)
+## ⚙️ Installation & Setup
 
-```bash
+1. Clone the repository:
+
+```
+git clone https://github.com/Parth-Tech-Creator/smart-hospital-system.git
+```
+
+2. Navigate to project folder:
+
+```
+cd smart-hospital-system
+```
+
+3. Train the ML model (do this once):
+
+```
 cd backend/ml-model
 pip install -r requirements.txt
 python3 train.py
 ```
 
-This generates `model.pkl` and `scaler.pkl`.
+4. Create `backend/.env` file and add:
 
-### Step 2 — Start Backend
+```
+MONGO_URI=your_mongodb_atlas_connection_string
+PORT=5000
+JWT_SECRET=your_secret_key
+```
 
-```bash
+5. Start the backend:
+
+```
 cd backend
 npm install
 npm start
 ```
 
-Server runs at: http://localhost:5000
+6. Start the frontend (open a new terminal):
 
-### Step 3 — Start Frontend
-
-```bash
+```
 cd frontend
 npm install
 npm start
 ```
 
-App runs at: http://localhost:3000
+7. Open `http://localhost:3000` in browser
 
-### Step 4 — Seed Doctors
+8. Go to Receptionist Portal → click **Seed Doctors** to add 8 doctors to the database
 
-Visit the Dashboard and click **"Seed Doctors"** button to populate 8 doctors into MongoDB.
+---
 
-## API Endpoints
+## 📸 Screenshots
 
-| Method | Endpoint                        | Description                  |
-|--------|---------------------------------|------------------------------|
-| POST   | /api/appointments/book          | Book appointment + ML predict|
-| GET    | /api/appointments               | Get all (filterable)         |
-| GET    | /api/appointments/dashboard     | Today's stats                |
-| GET    | /api/appointments/queue         | Live queue for doctor/date   |
-| PATCH  | /api/appointments/:id/status    | Update status                |
-| DELETE | /api/appointments/:id           | Cancel appointment           |
-| GET    | /api/doctors                    | List all doctors             |
-| POST   | /api/doctors/seed               | Seed doctor data             |
+*(Add screenshots here later)*
 
-## ML Model Details
+---
 
-- **Algorithm**: Linear Regression (scikit-learn)
-- **Features**: queue_length, avg_consultation_time, hour_of_day, day_of_week, patient_age
-- **Target**: predicted wait time (minutes)
-- **Rush hour factors**: 10–12 AM (+30%), 4–6 PM (+20%)
-- **Weekend factor**: +15%
-- **Elderly patient factor** (age 60+): +10%
-- **Fallback**: Formula-based if Python unavailable
+## 🎯 Future Improvements
+
+- 📱 Mobile app using React Native
+- 📧 Email notifications on appointment booking using Nodemailer
+- 📲 SMS alerts when patient turn is near using Twilio
+- 🎥 In-app video consultation using WebRTC
+- 📝 Digital prescription system for doctors
+- 💳 Online payment integration using Razorpay
+- 🧠 Upgrade ML model to Random Forest or XGBoost for higher accuracy
+- 📈 Advanced analytics dashboard for hospital management
+- 🌐 Multi-hospital and multi-branch support
+- 🔊 Voice assistant for hands-free appointment booking
+
+---
+
+## 🔧 Problem Solving
+
+- **Long wait times** — ML model predicts exact wait time at the moment of booking so patients are never surprised
+- **No patient-doctor communication** — Real-time Socket.io chat lets patients message their doctor directly without calling the hospital
+- **Receptionist overload** — Dedicated control panel with filters, booking tools, and shared chat inbox
+- **No role separation** — JWT-based auth with 3 completely separate portals so each user sees only what is relevant to them
+- **Python + Node.js integration** — Used `child_process.spawn` to run ML predictions from Node.js with an automatic formula-based fallback
+
+---
+
+## 🔒 Data & Privacy
+
+- All passwords are hashed using **bcryptjs** — never stored as plain text
+- Authentication uses **JWT tokens** that expire after 7 days
+- Patients can only access their own appointments — no cross-role data leakage
+- MongoDB connection string is stored in `.env` and excluded from GitHub
+- All data is stored on **MongoDB Atlas** with encryption at rest and TLS in transit
+- No third-party tracking or advertising
+
+---
+
+## 👨‍💻 Author
+
+**Parth**
+GitHub: https://github.com/Parth-Tech-Creator
+
+---
+
+## ⭐ Show Your Support
+
+If you like this project, give it a ⭐ on GitHub!
+
+It took a lot of effort to build this full-stack system with ML integration and real-time chat. A star means a lot and helps others discover the project. Thank you! 🙏
